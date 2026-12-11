@@ -1,10 +1,11 @@
 *===============================================================================
 * Replication Script: Quadros de Pessoal (2010 - 2023 / 2010 - 2022)
 * Package: Assessing and Interpreting the Sickness Absence Gap (Employer-Employee Panel)
-* Authors: Joao Rocha-Gomes, Judite Goncalves, Pedro S. Martins,
-*          Mario Amorim-Lopes, Enzo Aragao
+* Authors: João Rocha-Gomes, Judite Gonçalves, Pedro S. Martins,
+*          Mário Amorim-Lopes, Enzo Aragão
 *
-* Requirements: Stata 17/18 with `reghdfe` and `ftools` installed:
+* Requirements: Stata 17/18 with `reghdfe` and `ftools` installed
+*   (Guimarães and Portugal, 2010):
 *   ssc install ftools, replace
 *   ssc install reghdfe, replace
 *
@@ -76,6 +77,27 @@ foreach y in doenca dias_doenca acidente {
     reghdfe `y' fem parent2 fem_parent2 $X_FULL, absorb(ano habil2 prof) vce(cluster ntrab)
     reghdfe `y' fem parent2 fem_parent2 $X_FULL, absorb(ano habil2 prof NPC_FIC) vce(cluster ntrab)
 }
+
+*-------------------------------------------------------------------------------
+* Part 4: Oaxaca-Blinder Unpaid-Absence Accounting in the Wage Gap
+*         (Oaxaca, 1973; Online Appendix Section A1.3, Equation A5)
+*-------------------------------------------------------------------------------
+local H0 = 173       // Standard monthly contractual hours (40h x 4.325 weeks)
+local GPG_PCT = 16.7 // Benchmark national gender pay gap (CIG, 2017)
+
+qui reghdfe horas_doenca fem $X_FULL, absorb(ano habil2 prof) vce(cluster ntrab)
+scalar dh_occ    = _b[fem]
+scalar wedge_occ = (dh_occ / `H0') * 100
+scalar share_occ = (wedge_occ / `GPG_PCT') * 100
+
+qui reghdfe horas_doenca fem $X_FULL, absorb(ano habil2 prof NPC_FIC) vce(cluster ntrab)
+scalar dh_firm    = _b[fem]
+scalar wedge_firm = (dh_firm / `H0') * 100
+scalar share_firm = (wedge_firm / `GPG_PCT') * 100
+
+di as result "=== Unpaid-Absence Wage-Gap Accounting (H0 = 173h, GPG = 16.7%) ==="
+di as text   "Within-occupation extra hours: " %6.2f dh_occ  " -> earnings wedge = " %5.2f wedge_occ  "% (" %4.1f share_occ  "% of GPG)"
+di as text   "Within-firm+occ extra hours  : " %6.2f dh_firm " -> earnings wedge = " %5.2f wedge_firm "% (" %4.1f share_firm "% of GPG)"
 restore
 
 *-------------------------------------------------------------------------------
