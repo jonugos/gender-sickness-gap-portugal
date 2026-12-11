@@ -1,0 +1,38 @@
+{
+  "title": "Replication Package: Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Python and Stata replication code for 'Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels'. Implements high-dimensional employer fixed-effects regressions, quasi-experimental analyses of Portuguese statutory reforms (Decree-Law 146/2005 and Decree-Law 91/2009), physician certification bunching under Portaria No. 337/2004, parallel post-shock event studies, mortality selection models, and publication figures. Confidential administrative microdata are not included.",
+  "creators": [
+    {
+      "name": "Rocha-Gomes, Joao",
+      "affiliation": "Faculty of Economics (FEP) and Faculty of Medicine (FMUP), University of Porto"
+    },
+    {
+      "name": "Goncalves, Judite",
+      "affiliation": "School of Public Health, Imperial College London; Nova School of Business and Economics"
+    },
+    {
+      "name": "Martins, Pedro S.",
+      "affiliation": "Nova School of Business and Economics, Universidade NOVA de Lisboa"
+    },
+    {
+      "name": "Amorim-Lopes, Mario",
+      "affiliation": "Faculty of Economics (FEP) and INESC TEC (FEUP), University of Porto"
+    },
+    {
+      "name": "Aragao, Enzo",
+      "affiliation": "Nova School of Business and Economics, Universidade NOVA de Lisboa"
+    }
+  ],
+  "keywords": [
+    "sickness absence",
+    "health economics",
+    "gender inequality",
+    "administrative data",
+    "statutory reforms",
+    "caregiving",
+    "physician gatekeeping",
+    "Portugal"
+  ]
+}

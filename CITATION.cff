@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Replication Package: Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels"
+message: "If you use this replication code, please cite the software package and accompanying manuscript."
+type: software
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/jonugos/gender-sickness-gap-portugal"
+authors:
+  - family-names: "Rocha-Gomes"
+    given-names: "Joao"
+    affiliation: "Faculty of Economics (FEP) and Faculty of Medicine (FMUP), University of Porto"
+  - family-names: "Goncalves"
+    given-names: "Judite"
+    affiliation: "School of Public Health, Imperial College London; Nova School of Business and Economics"
+  - family-names: "Martins"
+    given-names: "Pedro S."
+    affiliation: "Nova School of Business and Economics, Universidade NOVA de Lisboa"
+  - family-names: "Amorim-Lopes"
+    given-names: "Mario"
+    affiliation: "Faculty of Economics (FEP) and INESC TEC (FEUP), University of Porto"
+  - family-names: "Aragao"
+    given-names: "Enzo"
+    affiliation: "Nova School of Business and Economics, Universidade NOVA de Lisboa"
+keywords:
+  - sickness absence
+  - health economics
+  - gender inequality
+  - administrative data
+  - statutory reforms
+  - caregiving
+  - physician gatekeeping
+  - Portugal

@@ -1,0 +1,32 @@
+# Confidential administrative microdata (never commit)
+*.dta
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.sav
+*.rds
+*.parquet
+*.feather
+*.zip
+*.7z
+data/
+Dados/
+
+# Draft manuscripts and binary outputs
+*.docx
+*.pdf
+output/
+results/
+figures/
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
