@@ -1,8 +1,8 @@
 {
-  "title": "Replication Package: Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels",
+  "title": "Assessing and Interpreting the Sickness Absence Gap: Econometric Replication Package",
   "upload_type": "software",
   "license": "MIT",
-  "description": "Python and Stata replication code for 'Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels'. Implements high-dimensional employer fixed-effects regressions, quasi-experimental analyses of Portuguese statutory reforms (Decree-Law 146/2005 and Decree-Law 91/2009), physician certification bunching under Portaria No. 337/2004, parallel post-shock event studies, mortality selection models, and publication figures. Confidential administrative microdata are not included.",
+  "description": "Python and Stata econometric replication code for assessing and interpreting differences in sickness absence across parallel administrative panels (high-dimensional fixed-effects models, statutory reform difference-in-differences and triple-differences, certification duration thresholds, dynamic event studies, and survival/mortality models). Confidential microdata are not included.",
   "creators": [
     {
       "name": "Rocha-Gomes, Joao",
@@ -28,11 +28,10 @@
   "keywords": [
     "sickness absence",
     "health economics",
-    "gender inequality",
     "administrative data",
-    "statutory reforms",
-    "caregiving",
-    "physician gatekeeping",
+    "panel econometrics",
+    "social insurance",
+    "public health",
     "Portugal"
   ]
 }

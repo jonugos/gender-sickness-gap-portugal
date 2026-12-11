@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Replication Package: Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels"
-message: "If you use this replication code, please cite the software package and accompanying manuscript."
+title: "Assessing and Interpreting the Sickness Absence Gap: Econometric Replication Package"
+message: "If you use this replication code, please cite the software package."
 type: software
 version: "1.0.0"
 date-released: "2026-12-11"
@@ -25,9 +25,8 @@ authors:
 keywords:
   - sickness absence
   - health economics
-  - gender inequality
   - administrative data
-  - statutory reforms
-  - caregiving
-  - physician gatekeeping
+  - panel econometrics
+  - social insurance
+  - public health
   - Portugal

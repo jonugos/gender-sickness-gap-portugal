@@ -1,20 +1,20 @@
-# Replication Package: Why Do Women Take More Sick Leave?
+# Assessing and Interpreting the Sickness Absence Gap
 
-**Paper:** *Why Do Women Take More Sick Leave? Morbidity, Caregiving, Financial Incentives, and Selection in Parallel Administrative Panels*
+**Econometric Replication Package (Python and Stata)**
 **Authors:** Joao Rocha-Gomes, Judite Goncalves, Pedro S. Martins, Mario Amorim-Lopes, and Enzo Aragao
 
 ---
 
 ## Overview
 
-This repository provides the full Python and Stata replication code for the econometric analyses and publication figures in the manuscript. The pipeline evaluates competing explanations of the gender gap in sickness absence in parallel across two Portuguese administrative panels:
+This repository provides Python and Stata econometric replication code for assessing and interpreting differences in sickness absence across two parallel Portuguese administrative panels:
 
 1. **Social Security Information System & NHS Hospital Discharge Linkage (`2005 - 2012`, Python):**
-   - **Decree-Law 146/2005 (September 1, 2005):** Matched-season outpatient difference-in-differences and hospitalisation triple-difference evaluating the `55% -> 65%` statutory sick-pay replacement-rate increase, with archive burn-in audit (`2005m1 - 2005m3` excluded).
+   - **Decree-Law 146/2005 (September 1, 2005):** Matched-season outpatient difference-in-differences and hospitalisation triple-difference evaluating the `55% -> 65%` statutory sick-pay replacement-rate change, with archive burn-in audit (`2005m1 - 2005m3` excluded).
    - **Decree-Law 91/2009 (May 1, 2009):** Symmetric 24-month within-employer triple-difference (`2007m5 - 2011m4`, ages `25 - 42` vs. `48 - 62`) evaluating shared parental leave and paid child-sickness attendance leave expansion, with `2006 - 2008` pre-trends and acute hospitalisation placebo.
-   - **Portaria No. 337/2004 (Physician Gatekeeping):** Exact 1-day-bin densities, discrete Kaplan-Meier survival curves, excess-bunching ratios at statutory certification caps (`9`, `39`, and `69` paid days), within-employer acuity, and 7-subgroup adjusted all-cause mortality models.
+   - **Portaria No. 337/2004 (Certification Thresholds):** Exact 1-day-bin densities, discrete Kaplan-Meier survival curves, excess-bunching ratios at statutory certification caps (`9`, `39`, and `69` paid days), within-employer acuity, and 7-subgroup adjusted all-cause mortality models.
    - **Parallel Dynamic Event Studies (`[-12, +24]` months):** Balanced worker-month event studies around first acute hospitalisation (`SDOIT`) versus first outpatient spell (`SDO`) on formal employment, proportional earnings, and conditional log daily wages.
-   - **Publication Figures:** Generates Figures 1 - 3 in high-resolution PNG (`300 DPI`) and vector PDF.
+   - **Figures:** Generates Figures 1 - 3 in high-resolution PNG (`300 DPI`) and vector PDF.
 2. **Quadros de Pessoal Employer-Employee Census (`2010 - 2023` / `2010 - 2022`, Stata):**
    - Sequential high-dimensional fixed-effects (`reghdfe`) decompositions absorbing 4-digit occupation and employer fixed effects, within-firm parenthood interactions, workplace-accident placebos, and logit average marginal effects.
 
