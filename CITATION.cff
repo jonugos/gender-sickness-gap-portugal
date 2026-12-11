@@ -3,23 +3,24 @@ title: "Assessing and Interpreting the Sickness Absence Gap: Econometric Replica
 message: "If you use this replication code, please cite the software package."
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25097877"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/jonugos/gender-sickness-gap-portugal"
 authors:
   - family-names: "Rocha-Gomes"
-    given-names: "Joao"
+    given-names: "João"
     affiliation: "Faculty of Economics (FEP) and Faculty of Medicine (FMUP), University of Porto"
-  - family-names: "Goncalves"
+  - family-names: "Gonçalves"
     given-names: "Judite"
     affiliation: "School of Public Health, Imperial College London; Nova School of Business and Economics"
   - family-names: "Martins"
     given-names: "Pedro S."
     affiliation: "Nova School of Business and Economics, Universidade NOVA de Lisboa"
   - family-names: "Amorim-Lopes"
-    given-names: "Mario"
+    given-names: "Mário"
     affiliation: "Faculty of Economics (FEP) and INESC TEC (FEUP), University of Porto"
-  - family-names: "Aragao"
+  - family-names: "Aragão"
     given-names: "Enzo"
     affiliation: "Nova School of Business and Economics, Universidade NOVA de Lisboa"
 keywords:
