@@ -1,14 +1,14 @@
 """
 Replication Script: Social Security Administrative Panel Econometrics and Figures
 Package: Assessing and Interpreting the Sickness Absence Gap (Social Security Panel)
-Authors: Joao Rocha-Gomes, Judite Goncalves, Pedro S. Martins, Mario Amorim-Lopes, Enzo Aragao
+Authors: João Rocha-Gomes, Judite Gonçalves, Pedro S. Martins, Mário Amorim-Lopes, Enzo Aragão
 
 Implements:
-- Decree-Law 146/2005 (55% -> 65% sick-pay replacement rate) DiD / DDD and burn-in audit
+- Decree-Law 146/2005 (55% to 65% sick-pay replacement rate) DiD / DDD and burn-in audit
 - Decree-Law 91/2009 (shared parental & child-care leave) within-employer DDD & pre-trends
 - Portaria No. 337/2004 physician certification bunching (9, 39, 69 paid-day caps) & survival
 - Within-employer hospitalisation acuity and 7-subgroup adjusted mortality models
-- Parallel SDOIT vs. SDO dynamic event studies [-12, +24] and Figures 1 - 3
+- SDOIT vs. SDO dynamic event studies [-12, +24] and Figures 1 - 3
 
 Usage:
   python src/01_social_security_econometrics_and_figures.py --data-dir ./data --output-dir ./output
@@ -229,7 +229,7 @@ def main():
         gf = g_all[g_all["fem"] == 1]["qtd_dias_pagar"]
         burnin.append({
             "t": int(t_val),
-            "ym": int(g_all["mes_ref"].iloc[0]),
+            "ym": int((2005 + (t_val - 1) // 12) * 100 + ((t_val - 1) % 12 + 1)),
             "all_n": int(len(g_all)),
             "all_mean_qtd": float(g_all["qtd_dias_pagar"].mean()),
             "new_n": int(len(g_new)),
@@ -605,7 +605,7 @@ def generate_scientific_figures(results):
     ax1.set_yticklabels([x[0] for x in panel_a])
     ax1.set_ylim(-0.6, len(panel_a) - 0.2)
     ax1.set_xlabel("Female-to-Male Relative Ratio (Log Scale, 1.00 = Parity)")
-    ax1.set_title("Panel A. Parallel Care-Setting and Clinical Acuity Spectrum", fontweight="bold", loc="left", pad=12)
+    ax1.set_title("Panel A. Care-Setting and Clinical Acuity Spectrum", fontweight="bold", loc="left", pad=12)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.grid(axis="x", linestyle=":", alpha=0.45)
@@ -772,14 +772,14 @@ def generate_scientific_figures(results):
         bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E1", lw=0.8)
     )
     axB.set_xticks(ts[::4])
-    axB.set_xticklabels(ym_labels[::4], rotation=15)
+    axB.set_xticklabels(ym_labels[::4], rotation=0, ha="center", fontsize=8.4)
     axB.set_ylim(7.0, 14.9)
     axB.set_ylabel("Mean Paid Outpatient Days")
     axB.set_title("Panel B. Reform 1: Sick-Pay Generosity (DL 146/2005)", fontweight="bold", loc="left", pad=8)
     axB.legend(loc="upper left", bbox_to_anchor=(0.01, 0.88), frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.0)
     axB.spines["top"].set_visible(False)
     axB.spines["right"].set_visible(False)
-    axB.grid(axis="y", linestyle=":", alpha=0.4)
+    axB.grid(True, linestyle=":", alpha=0.4)
 
     # Panel C: DL 91/2009 Annual Pre-Trend & Post-Reform Compression
     ag = results["module1b_dl91_2009"]["annual_gaps"]
@@ -791,16 +791,16 @@ def generate_scientific_figures(results):
     ddd_ee = results["module1b_dl91_2009"]["symmetric_24m_ddd"]["any_sdo"]["employer_time_fe"]["params"]["ddd"]
     plc_ee = results["module1b_dl91_2009"]["symmetric_24m_ddd"]["any_sdoit"]["employer_time_fe"]["params"]["ddd"]
 
-    axC.axvspan(2005.6, 2008.85, color="#EEF2F6", alpha=0.75, zorder=0)
-    axC.axvline(2008.85, color="#1E293B", linestyle="--", linewidth=1.15, zorder=2)
+    axC.axvspan(2005.6, 2008.5, color="#EEF2F6", alpha=0.75, zorder=0)
+    axC.axvline(2008.5, color="#1E293B", linestyle="--", linewidth=1.15, zorder=2)
     # Pre-reform treated average line for instant visual reference
     pre_y_mean = float(np.mean(gy[:3]))
     axC.hlines(pre_y_mean, 2005.8, 2011.2, colors=TERRA, linestyles=":", linewidth=1.1, alpha=0.65, zorder=1)
-    axC.errorbar(yrs + 0.08, go, yerr=seo, fmt="o--", color=NAVY, alpha=0.68, linewidth=1.5, markersize=5.2, capsize=3.0, label="Older Control (Ages 48 - 62)", zorder=3)
-    axC.errorbar(yrs - 0.08, gy, yerr=sey, fmt="s-", color=TERRA, linewidth=2.0, markersize=5.8, capsize=3.2, label="Childbearing Treated (Ages 25 - 42)", zorder=4)
+    axC.errorbar(yrs + 0.035, go, yerr=seo, fmt="o--", color=NAVY, alpha=0.68, linewidth=1.5, markersize=5.2, capsize=3.0, label="Older Control (Ages 48 - 62)", zorder=3)
+    axC.errorbar(yrs - 0.035, gy, yerr=sey, fmt="s-", color=TERRA, linewidth=2.0, markersize=5.8, capsize=3.2, label="Childbearing Treated (Ages 25 - 42)", zorder=4)
 
-    axC.text(2007.2, 1.24, "Pre-Reform (Flat)", ha="center", va="top", fontsize=8.6, color="#475569", fontweight="bold")
-    axC.text(2010.1, 1.24, "Post DL 91/2009", ha="center", va="top", fontsize=8.6, color=NAVY, fontweight="bold")
+    axC.text(2007.05, 1.24, "Pre-Reform (Flat)", ha="center", va="top", fontsize=8.6, color="#475569", fontweight="bold")
+    axC.text(2009.95, 1.24, "Post DL 91/2009", ha="center", va="top", fontsize=8.6, color=NAVY, fontweight="bold")
     axC.text(
         0.03, 0.04,
         f"Within-Firm DDD (2007m5 - 2011m4, N = 1.64M):\nOwn SDO = {100*ddd_ee['coef']:+.3f}** pp (p = {ddd_ee['p']:.3f})  |  Hosp. Placebo p = {plc_ee['p']:.2f}",
@@ -815,7 +815,7 @@ def generate_scientific_figures(results):
     axC.legend(loc="upper left", bbox_to_anchor=(0.01, 0.89), frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.0)
     axC.spines["top"].set_visible(False)
     axC.spines["right"].set_visible(False)
-    axC.grid(axis="y", linestyle=":", alpha=0.4)
+    axC.grid(True, linestyle=":", alpha=0.4)
 
     f2_png = os.path.join(FIG_DIR, "Figure2_Gatekeeping_and_Dual_Law_Reforms.png")
     fig.savefig(f2_png, dpi=300, bbox_inches="tight")
@@ -883,8 +883,8 @@ def generate_scientific_figures(results):
         ("Ever-Hospitalised Claimants (SDOIT = 1)", "hospitalised"),
         ("All Wage-Worker Beneficiaries (N = 59,460)", "all"),
         ("Outpatient-Only Claimants (No SDOIT)", "outpatient_only"),
-        ("Below-Median Pre-Determined Wage", "low_wage"),
-        ("Above-Median Pre-Determined Wage", "high_wage"),
+        ("Below-Median Non-Sickness Wage", "low_wage"),
+        ("Above-Median Non-Sickness Wage", "high_wage"),
         ("Ages 18 - 49 at First Spell", "age_under_50"),
     ]
     yc = np.arange(len(c_specs))[::-1]
