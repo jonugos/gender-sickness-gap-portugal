@@ -2,14 +2,14 @@
   "title": "Assessing and Interpreting the Sickness Absence Gap: Econometric Replication Package",
   "upload_type": "software",
   "license": "MIT",
-  "description": "Python and Stata econometric replication code for assessing and interpreting differences in sickness absence across parallel administrative panels (high-dimensional fixed-effects models, statutory reform difference-in-differences and triple-differences, certification duration thresholds, dynamic event studies, and survival/mortality models). Confidential microdata are not included.",
+  "description": "Python and Stata econometric replication code for assessing and interpreting differences in sickness absence across administrative panels (high-dimensional fixed-effects models, statutory reform difference-in-differences and triple-differences, certification duration thresholds, dynamic event studies, survival/mortality models, and unpaid-absence wage-gap accounting). Confidential microdata are not included.",
   "creators": [
     {
-      "name": "Rocha-Gomes, Joao",
+      "name": "Rocha-Gomes, João",
       "affiliation": "Faculty of Economics (FEP) and Faculty of Medicine (FMUP), University of Porto"
     },
     {
-      "name": "Goncalves, Judite",
+      "name": "Gonçalves, Judite",
       "affiliation": "School of Public Health, Imperial College London; Nova School of Business and Economics"
     },
     {
@@ -17,11 +17,11 @@
       "affiliation": "Nova School of Business and Economics, Universidade NOVA de Lisboa"
     },
     {
-      "name": "Amorim-Lopes, Mario",
+      "name": "Amorim-Lopes, Mário",
       "affiliation": "Faculty of Economics (FEP) and INESC TEC (FEUP), University of Porto"
     },
     {
-      "name": "Aragao, Enzo",
+      "name": "Aragão, Enzo",
       "affiliation": "Nova School of Business and Economics, Universidade NOVA de Lisboa"
     }
   ],
